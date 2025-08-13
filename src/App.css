@@ -1,0 +1,229 @@
+/* Main App Layout */
+.app {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #2c2c2c;
+  color: #fff;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Main Workspace */
+.main-workspace {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+}
+
+/* Canvas Area */
+.canvas-area {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #2c2c2c;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Side Panel */
+.side-panel {
+  width: 280px;
+  background: #3c3c3c;
+  border-left: 1px solid #555;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+/* Layers List */
+.layers-list {
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.layer-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  background: #4a4a4a;
+  border: 1px solid #555;
+  border-radius: 4px;
+  margin-bottom: 5px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.layer-item:hover {
+  background: #5a5a5a;
+}
+
+.layer-item:last-child {
+  margin-bottom: 0;
+}
+
+.layer-name {
+  color: #fff;
+  font-weight: 500;
+}
+
+.layer-type {
+  color: #888;
+  font-size: 11px;
+  text-transform: uppercase;
+}
+
+/* History List */
+.history-list {
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.history-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  background: #4a4a4a;
+  border: 1px solid #555;
+  border-radius: 4px;
+  margin-bottom: 5px;
+  font-size: 12px;
+}
+
+.history-item:last-child {
+  margin-bottom: 0;
+}
+
+.history-action {
+  color: #fff;
+  font-weight: 500;
+}
+
+.history-time {
+  color: #888;
+  font-size: 11px;
+}
+
+/* Scrollbar Styling */
+.side-panel::-webkit-scrollbar,
+.layers-list::-webkit-scrollbar,
+.history-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.side-panel::-webkit-scrollbar-track,
+.layers-list::-webkit-scrollbar-track,
+.history-list::-webkit-scrollbar-track {
+  background: #2c2c2c;
+}
+
+.side-panel::-webkit-scrollbar-thumb,
+.layers-list::-webkit-scrollbar-thumb,
+.history-list::-webkit-scrollbar-thumb {
+  background: #555;
+  border-radius: 3px;
+}
+
+.side-panel::-webkit-scrollbar-thumb:hover,
+.layers-list::-webkit-scrollbar-thumb:hover,
+.history-list::-webkit-scrollbar-thumb:hover {
+  background: #666;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+  .side-panel {
+    width: 250px;
+  }
+}
+
+@media (max-width: 768px) {
+  .main-workspace {
+    flex-direction: column;
+  }
+  
+  .side-panel {
+    width: 100%;
+    height: 200px;
+    border-left: none;
+    border-top: 1px solid #555;
+  }
+  
+  .canvas-area {
+    height: calc(100vh - 260px);
+  }
+}
+
+/* Animation for canvas creation */
+.canvas-area {
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Tool selection indicator */
+.tool-selected {
+  background: #007bff !important;
+  border-color: #0056b3 !important;
+  box-shadow: 0 2px 8px rgba(0, 123, 255, 0.3) !important;
+}
+
+/* Loading states */
+.loading {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.loading::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 20px;
+  height: 20px;
+  margin: -10px 0 0 -10px;
+  border: 2px solid transparent;
+  border-top: 2px solid #007bff;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Focus states for accessibility */
+*:focus {
+  outline: 2px solid #007bff;
+  outline-offset: 2px;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .app {
+    background: #000;
+  }
+  
+  .header,
+  .toolbar,
+  .side-panel {
+    background: #111;
+    border-color: #333;
+  }
+  
+  .canvas-controls,
+  .panel {
+    background: #222;
+    border-color: #444;
+  }
+}

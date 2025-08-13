@@ -1,0 +1,161 @@
+.panel {
+  background: #3c3c3c;
+  border: 1px solid #555;
+  border-radius: 4px;
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+
+.panel-header {
+  background: #4a4a4a;
+  padding: 12px 15px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #555;
+  transition: background-color 0.2s;
+}
+
+.panel-header:hover {
+  background: #5a5a5a;
+}
+
+.panel-header h3 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.panel-toggle {
+  color: #ccc;
+  font-size: 12px;
+  transition: transform 0.2s;
+}
+
+.panel-content {
+  padding: 15px;
+  color: #fff;
+}
+
+.panel.closed .panel-content {
+  display: none;
+}
+
+/* Panel content styling */
+.panel-content .property-group {
+  margin-bottom: 15px;
+}
+
+.panel-content .property-group:last-child {
+  margin-bottom: 0;
+}
+
+.panel-content label {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 12px;
+  color: #ccc;
+  font-weight: 500;
+}
+
+.panel-content input,
+.panel-content select {
+  width: 100%;
+  padding: 8px 10px;
+  background: #4a4a4a;
+  border: 1px solid #555;
+  border-radius: 4px;
+  color: #fff;
+  font-size: 12px;
+  transition: border-color 0.2s;
+}
+
+.panel-content input:focus,
+.panel-content select:focus {
+  outline: none;
+  border-color: #007bff;
+  box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.2);
+}
+
+.panel-content input[type="color"] {
+  height: 35px;
+  padding: 2px;
+  cursor: pointer;
+}
+
+.panel-content input[type="range"] {
+  height: 6px;
+  background: #555;
+  border-radius: 3px;
+  outline: none;
+  -webkit-appearance: none;
+}
+
+.panel-content input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #007bff;
+  cursor: pointer;
+  border: 2px solid #fff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.panel-content input[type="range"]::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #007bff;
+  cursor: pointer;
+  border: 2px solid #fff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Button styling within panels */
+.panel-content .btn {
+  width: 100%;
+  padding: 8px 12px;
+  background: #4a4a4a;
+  border: 1px solid #555;
+  border-radius: 4px;
+  color: #fff;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-bottom: 8px;
+}
+
+.panel-content .btn:hover {
+  background: #5a5a5a;
+  border-color: #666;
+}
+
+.panel-content .btn:last-child {
+  margin-bottom: 0;
+}
+
+.panel-content .btn.primary {
+  background: #007bff;
+  border-color: #0056b3;
+}
+
+.panel-content .btn.primary:hover {
+  background: #0056b3;
+  border-color: #004085;
+}
+
+.panel-content .btn.danger {
+  background: #dc3545;
+  border-color: #c82333;
+}
+
+.panel-content .btn.danger:hover {
+  background: #c82333;
+  border-color: #a71e2a;
+}
